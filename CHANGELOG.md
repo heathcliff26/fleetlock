@@ -1,5 +1,16 @@
 # Changelog
 
+Version v1.12.3
+--------------------
+Released: 2026-12-12
+
+🐛 Bug Fixes:
+- *(container)* Update image docker.io/library/alpine to v3.25.0
+- *(deps)* Update gomod
+
+⚙️ Miscellaneous Tasks:
+- *(container)* Update image docker.io/library/golang to v1.27.5
+
 Version v1.12.2
 --------------------
 Released: 2026-11-27
@@ -14,6 +25,7 @@ Released: 2026-11-27
 
 ⚙️ Miscellaneous Tasks:
 - Synced file(s) with heathcliff26/ci
+- *(release)* Update changelog for v1.12.2
 
 💼 Other:
 - *(deps)* Bump go.opentelemetry.io/otel/sdk
