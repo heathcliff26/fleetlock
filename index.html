@@ -2147,8 +2147,8 @@ func (k *KubernetesBackend) getLeasesForGroup(group string) ([]coordv1.Lease, er
         <span class="cov7" title="248">result := make([]coordv1.Lease, 0)
 </span>
         <span class="cov7" title="248">for _, lease := range leases.Items </span>{
-                <span class="cov10" title="1960">if matcher.MatchString(lease.GetName()) </span>{
-                        <span class="cov8" title="757">result = append(result, lease)
+                <span class="cov10" title="1962">if matcher.MatchString(lease.GetName()) </span>{
+                        <span class="cov8" title="759">result = append(result, lease)
 </span>                }
         }
         <span class="cov7" title="248">return result, nil</span>
@@ -2230,26 +2230,26 @@ func (m *MemoryBackend) GetLocks(group string) (int, error) {
 // Release the lock currently held by the id.
 // Does not fail when no lock is held.
 func (m *MemoryBackend) Release(group string, id string) error {
-        <span class="cov6" title="24">g := m.groups[group]
+        <span class="cov5" title="24">g := m.groups[group]
         if g == nil </span>{
                 <span class="cov0" title="0">return nil
 </span>        }
 
-        <span class="cov6" title="24">var i int
+        <span class="cov5" title="24">var i int
         var l lock
         for i, l = range g.slots </span>{
-                <span class="cov7" title="65">if l.id == id </span>{
+                <span class="cov7" title="61">if l.id == id </span>{
                         <span class="cov5" title="22">break</span>
                 }
         }
-        <span class="cov6" title="24">if len(g.slots) &gt; 1 </span>{
+        <span class="cov5" title="24">if len(g.slots) &gt; 1 </span>{
                 <span class="cov5" title="18">g.slots[i] = g.slots[len(g.slots)-1]
                 g.slots = g.slots[:len(g.slots)-1]
 </span>        } else {
                 <span class="cov3" title="6">g.slots = g.slots[:0]
 </span>        }
 
-        <span class="cov6" title="24">return nil</span>
+        <span class="cov5" title="24">return nil</span>
 }
 
 // Return all locks older than x
@@ -2274,7 +2274,7 @@ func (m *MemoryBackend) Close() error {
 
 func (g *group) hasLock(id string) bool {
         <span class="cov8" title="110">for _, lock := range g.slots </span>{
-                <span class="cov10" title="288">if id == lock.id </span>{
+                <span class="cov10" title="313">if id == lock.id </span>{
                         <span class="cov5" title="14">return true
 </span>                }
         }
